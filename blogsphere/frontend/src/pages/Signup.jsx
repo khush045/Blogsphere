@@ -27,7 +27,7 @@ function Signup() {
 
     try {
       setLoading(true)
-      await axios.post("http://localhost:5000/api/auth/signup", {
+      await axios.post("${import.meta.env.VITE_API_URL}/api/auth/signup", {
         username: form.username,
         email: form.email,
         password: form.password

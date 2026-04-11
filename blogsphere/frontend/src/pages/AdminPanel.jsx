@@ -29,9 +29,9 @@ function AdminPanel() {
     setError("")
     try {
       const [statsRes, usersRes, blogsRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/admin/stats", { headers }),
-        axios.get("http://localhost:5000/api/admin/users", { headers }),
-        axios.get("http://localhost:5000/api/admin/blogs", { headers })
+        axios.get("${import.meta.env.VITE_API_URL}/api/admin/stats", { headers }),
+        axios.get("${import.meta.env.VITE_API_URL}/api/admin/users", { headers }),
+        axios.get("${import.meta.env.VITE_API_URL}/api/admin/blogs", { headers })
       ])
       setStats(statsRes.data)
       setUsers(usersRes.data)
@@ -48,7 +48,7 @@ function AdminPanel() {
     if (!window.confirm("Delete this blog?")) return
     const token = localStorage.getItem("token")
     try {
-      await axios.delete(`http://localhost:5000/api/admin/blogs/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/admin/blogs/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       setBlogs(prev => prev.filter(b => b._id !== id))
@@ -62,7 +62,7 @@ function AdminPanel() {
     if (!window.confirm("Delete this user and all their blogs?")) return
     const token = localStorage.getItem("token")
     try {
-      await axios.delete(`http://localhost:5000/api/admin/users/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/admin/users/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       setUsers(prev => prev.filter(u => u._id !== id))

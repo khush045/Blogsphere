@@ -28,7 +28,7 @@ function SingleBlog() {
   const handleLike = async () => {
     if (liked) return
     try {
-      await axios.put(`http://localhost:5000/api/blogs/like/${blog._id}`)
+      await axios.put(`${import.meta.env.VITE_API_URL}/api/blogs/like/${blog._id}`)
       setLiked(true)
       fetchBlogs()
     } catch (err) {
