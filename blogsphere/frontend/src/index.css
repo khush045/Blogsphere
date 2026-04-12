@@ -48,7 +48,7 @@ body.theme-bold * { font-family: 'Poppins', sans-serif; }
    NAVBAR
 ================================ */
 .navbar { display: flex; justify-content: space-between; align-items: center; padding: 0 60px; height: 70px; background: #020617; color: white; box-shadow: 0 2px 12px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; transition: background .4s; }
-.logo-img { height: 45px; width: auto; object-fit: contain; }
+.logo-img { height: 44px; width: 44px; object-fit: contain; border-radius: 10px; background: rgba(255,255,255,0.15); padding: 6px; }
 .nav-links { display: flex; align-items: center; gap: 8px; }
 .nav-item { padding: 7px 14px; border-radius: 25px; background: rgba(255,255,255,0.08); color: white; font-weight: 500; text-decoration: none; transition: .25s; border: none; cursor: pointer; font-size: 14px; }
 .nav-item:hover { background: #6366f1; transform: translateY(-1px); }
@@ -826,7 +826,7 @@ body.theme-bold .footer { background: #1a1a2e; color: #a0aec0; font-weight: 600;
 
 @media (max-width: 768px) {
   .navbar { padding: 10px 16px; height: auto; flex-wrap: wrap; gap: 8px; }
-  .logo-img { height: 45px; }
+ .logo-img { height: 44px; width: 44px; }
   .hamburger { display: block; margin-left: auto; }
   .nav-links { display: none; flex-direction: column; width: 100%; gap: 4px; padding: 8px 0; }
   .nav-links.nav-open { display: flex; }
