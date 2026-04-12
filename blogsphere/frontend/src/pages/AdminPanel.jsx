@@ -3,6 +3,8 @@ import { useBlog } from "../Context/BlogContext"
 import { Link, useNavigate } from "react-router-dom"
 import axios from "axios"
 
+const API = "https://blogsphere-wu6o.onrender.com"
+
 function AdminPanel() {
   const { user, loading, fetchBlogs } = useBlog()
   const navigate = useNavigate()
@@ -15,7 +17,6 @@ function AdminPanel() {
   const [error, setError] = useState("")
 
   useEffect(() => {
-    // loading se wait karo pehle
     if (loading) return
     if (!user) { navigate("/login"); return }
     if (!user.isAdmin) { navigate("/"); return }
@@ -29,9 +30,9 @@ function AdminPanel() {
     setError("")
     try {
       const [statsRes, usersRes, blogsRes] = await Promise.all([
-        axios.get("${import.meta.env.VITE_API_URL}/api/admin/stats", { headers }),
-        axios.get("${import.meta.env.VITE_API_URL}/api/admin/users", { headers }),
-        axios.get("${import.meta.env.VITE_API_URL}/api/admin/blogs", { headers })
+        axios.get(`${API}/api/admin/stats`, { headers }),
+        axios.get(`${API}/api/admin/users`, { headers }),
+        axios.get(`${API}/api/admin/blogs`, { headers })
       ])
       setStats(statsRes.data)
       setUsers(usersRes.data)
@@ -48,7 +49,7 @@ function AdminPanel() {
     if (!window.confirm("Delete this blog?")) return
     const token = localStorage.getItem("token")
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/api/admin/blogs/${id}`, {
+      await axios.delete(`${API}/api/admin/blogs/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       setBlogs(prev => prev.filter(b => b._id !== id))
@@ -62,7 +63,7 @@ function AdminPanel() {
     if (!window.confirm("Delete this user and all their blogs?")) return
     const token = localStorage.getItem("token")
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/api/admin/users/${id}`, {
+      await axios.delete(`${API}/api/admin/users/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       setUsers(prev => prev.filter(u => u._id !== id))
@@ -78,7 +79,6 @@ function AdminPanel() {
 
   return (
     <div className="admin-container">
-
       <div className="admin-header">
         <div>
           <h1>⚙️ Admin Panel</h1>
@@ -99,7 +99,6 @@ function AdminPanel() {
         <div className="admin-loading">Loading data...</div>
       ) : (
         <>
-          {/* STATS */}
           {activeTab === "stats" && (
             <div className="admin-stats-grid">
               <div className="admin-stat-box">
@@ -125,19 +124,13 @@ function AdminPanel() {
             </div>
           )}
 
-          {/* BLOGS */}
           {activeTab === "blogs" && (
             <div className="admin-card">
               <h2>All Blogs</h2>
               <table className="dashboard-table">
                 <thead>
                   <tr>
-                    <th>Title</th>
-                    <th>Author</th>
-                    <th>Category</th>
-                    <th>Likes</th>
-                    <th>Comments</th>
-                    <th>Actions</th>
+                    <th>Title</th><th>Author</th><th>Category</th><th>Likes</th><th>Comments</th><th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -160,18 +153,13 @@ function AdminPanel() {
             </div>
           )}
 
-          {/* USERS */}
           {activeTab === "users" && (
             <div className="admin-card">
               <h2>All Users</h2>
               <table className="dashboard-table">
                 <thead>
                   <tr>
-                    <th>Username</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Joined</th>
-                    <th>Actions</th>
+                    <th>Username</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
