@@ -2,6 +2,8 @@ import { useState } from "react"
 import axios from "axios"
 import { useNavigate, Link } from "react-router-dom"
 
+const API = "https://blogsphere-wu6o.onrender.com"
+
 function Signup() {
   const navigate = useNavigate()
   const [form, setForm] = useState({ username: "", email: "", password: "", confirmPassword: "" })
@@ -10,7 +12,6 @@ function Signup() {
 
   const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value })
 
-  // ✅ proper email validation
   const isValidEmail = (email) => {
     const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
     return regex.test(email)
@@ -19,15 +20,13 @@ function Signup() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError("")
-
     if (form.username.length < 3) return setError("Username must be at least 3 characters")
     if (!isValidEmail(form.email)) return setError("Please enter a valid email address")
     if (form.password.length < 8) return setError("Password must be at least 8 characters")
     if (form.password !== form.confirmPassword) return setError("Passwords do not match")
-
     try {
       setLoading(true)
-      await axios.post("${import.meta.env.VITE_API_URL}/api/auth/signup", {
+      await axios.post(`${API}/api/auth/signup`, {
         username: form.username,
         email: form.email,
         password: form.password
@@ -55,33 +54,11 @@ function Signup() {
       <div className="auth-card">
         <h2>Create Account</h2>
         {error && <p className="error">{error}</p>}
-
         <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="username"
-            placeholder="Username (min 3 chars)"
-            value={form.username}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Email Address"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
+          <input type="text" name="username" placeholder="Username (min 3 chars)" value={form.username} onChange={handleChange} required />
+          <input type="email" name="email" placeholder="Email Address" value={form.email} onChange={handleChange} required />
           <div>
-            <input
-              type="password"
-              name="password"
-              placeholder="Password (min 8 chars)"
-              value={form.password}
-              onChange={handleChange}
-              required
-            />
+            <input type="password" name="password" placeholder="Password (min 8 chars)" value={form.password} onChange={handleChange} required />
             {strength && (
               <div className="password-strength">
                 <div className="strength-bar">
@@ -91,19 +68,9 @@ function Signup() {
               </div>
             )}
           </div>
-          <input
-            type="password"
-            name="confirmPassword"
-            placeholder="Confirm Password"
-            value={form.confirmPassword}
-            onChange={handleChange}
-            required
-          />
-          <button type="submit" disabled={loading}>
-            {loading ? "Creating..." : "Signup"}
-          </button>
+          <input type="password" name="confirmPassword" placeholder="Confirm Password" value={form.confirmPassword} onChange={handleChange} required />
+          <button type="submit" disabled={loading}>{loading ? "Creating..." : "Signup"}</button>
         </form>
-
         <p className="auth-link">Already have an account? <Link to="/login">Login</Link></p>
       </div>
     </div>

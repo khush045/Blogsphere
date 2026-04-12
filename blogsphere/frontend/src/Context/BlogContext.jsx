@@ -2,7 +2,7 @@ import { createContext, useState, useEffect, useContext } from "react"
 import axios from "axios"
 
 const BlogContext = createContext()
-
+const API = "https://blogsphere-wu6o.onrender.com"
 const DEFAULT_CATEGORIES = ["All", "Movies", "Sports", "Anime", "News", "Economy", "Gaming"]
 
 function BlogProvider({ children }) {
@@ -20,7 +20,7 @@ function BlogProvider({ children }) {
 
   const fetchMe = async (token) => {
     try {
-      const res = await axios.get("http://localhost:5000/api/auth/me", {
+      const res = await axios.get(`${API}/api/auth/me`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       setUser(res.data)
@@ -33,7 +33,7 @@ function BlogProvider({ children }) {
 
   const fetchBlogs = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/blogs")
+      const res = await axios.get(`${API}/api/blogs`)
       setBlogs(res.data)
       const blogCats = res.data.map(b => b.category).filter(Boolean)
       const allCats = ["All", ...new Set([...DEFAULT_CATEGORIES.slice(1), ...blogCats])]
@@ -45,7 +45,7 @@ function BlogProvider({ children }) {
 
   const addBlog = async (blogData) => {
     const token = localStorage.getItem("token")
-    const res = await axios.post("http://localhost:5000/api/blogs", blogData, {
+    const res = await axios.post(`${API}/api/blogs`, blogData, {
       headers: { Authorization: `Bearer ${token}` }
     })
     setBlogs(prev => [res.data, ...prev])
@@ -57,7 +57,7 @@ function BlogProvider({ children }) {
 
   const updateBlogInContext = async (id, blogData) => {
     const token = localStorage.getItem("token")
-    const res = await axios.put(`http://localhost:5000/api/blogs/${id}`, blogData, {
+    const res = await axios.put(`${API}/api/blogs/${id}`, blogData, {
       headers: { Authorization: `Bearer ${token}` }
     })
     setBlogs(prev => prev.map(b => b._id === id ? res.data : b))
@@ -66,17 +66,16 @@ function BlogProvider({ children }) {
 
   const deleteBlog = async (id) => {
     const token = localStorage.getItem("token")
-    await axios.delete(`http://localhost:5000/api/blogs/${id}`, {
+    await axios.delete(`${API}/api/blogs/${id}`, {
       headers: { Authorization: `Bearer ${token}` }
     })
     setBlogs(prev => prev.filter(b => b._id !== id))
   }
 
-  // ─── ADD COMMENT ───
   const addComment = async (blogId, text) => {
     const token = localStorage.getItem("token")
     const res = await axios.post(
-      `http://localhost:5000/api/blogs/${blogId}/comments`,
+      `${API}/api/blogs/${blogId}/comments`,
       { text, username: user.username },
       { headers: { Authorization: `Bearer ${token}` } }
     )
@@ -84,18 +83,17 @@ function BlogProvider({ children }) {
     return res.data
   }
 
-  // ─── DELETE COMMENT ───
   const deleteComment = async (blogId, commentId) => {
     const token = localStorage.getItem("token")
     const res = await axios.delete(
-      `http://localhost:5000/api/blogs/${blogId}/comments/${commentId}`,
+      `${API}/api/blogs/${blogId}/comments/${commentId}`,
       { headers: { Authorization: `Bearer ${token}` } }
     )
     setBlogs(prev => prev.map(b => b._id === blogId ? res.data : b))
   }
 
   const login = async (identifier, password) => {
-    const res = await axios.post("http://localhost:5000/api/auth/login", { identifier, password })
+    const res = await axios.post(`${API}/api/auth/login`, { identifier, password })
     localStorage.setItem("token", res.data.token)
     await fetchMe(res.data.token)
   }
